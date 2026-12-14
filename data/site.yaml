@@ -16,7 +16,7 @@ event:
   directions_link: "https://map.project-osrm.org/?z=16&center=50.844216%2C4.347090&loc=&loc=50.844216%2C4.347090&hl=en&profile=2"
 
 nav:
-  - { label: Program, href: "#program" }
+  - { label: Speakers, href: "#speakers" }
   - { label: Sponsors, href: "#sponsors" }
   - { label: Venue, href: "#venue" }
 # Talk topics. Shown on the two moving tapes in the hero (shuffled each time the site is rebuilt)
@@ -68,7 +68,7 @@ partners:
   - { name: OpenChain, url: "https://openchainproject.org/", logo: "images/partners/OpenChain.svg", hero_size: 15 }
   - { name: OpenSSF, url: "https://openssf.org/", logo: "images/partners/openssf.svg", hero_size: 28 }
   - { name: OpenSSF BEAR Working Group, url: "https://openssf.org/groups/bear/", logo: "images/partners/BEAR.svg", hero_size: 44, keep_colors: true }
-  
+
 tickets:
   url: "https://register.fossapalooza.eu"
   items:
@@ -76,8 +76,15 @@ tickets:
     - { label: "Early-bird · until Dec 30", price: "€100", note: "Your paid registration supports more community tickets!", highlight: true }
     - { label: "Regular", price: "€200", note: "Your paid registration supports more community tickets!" }
 
+# The Speakers section, between Tickets and Sponsors. The speakers themselves are in data/speakers.yaml.
+speakers:
+  heading: Speakers
+  intro: "Maintainers, tool builders, lawyers and security folks from up and down the supply chain, across five devrooms. More speakers to be announced soon!"
+  show_all: Show all speakers
+  show_fewer: Show fewer speakers
+
 cfp:
-  show: true
+  show: false
   url: "https://pretalx.com/fossapalooza-2027/"
   heading: ["Got something", "to show us?"]
   text: We want practical talks from people who build, maintain, and ship open source. Submissions go through Pretalx.
