@@ -292,6 +292,54 @@ a:not([class]):focus-visible { border-radius: 6px; }
 .footer img { height: 22px; width: auto; }
 .footer a { display: inline-block; padding: 10px 0; }
 
+/* Speakers (layouts/partials/speakers.html). Each photo is cut to a blob shape, with a gold or green
+   blob of the same shape behind it, offset down and to the right. The shapes and colours follow each
+   card's place in the grid, not the speaker, so the pattern stays the same when site.js shuffles them. */
+.speaker-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(36px, 4vw, 52px) clamp(16px, 2.4vw, 32px); margin-top: clamp(32px, 4vw, 56px); }
+.speaker { --shape: 58% 42% 55% 45% / 47% 58% 42% 53%; --back: var(--gold); display: flex; flex-direction: column; container-type: inline-size; }
+.speaker:nth-child(4n+2) { --shape: 44% 56% 40% 60% / 55% 45% 55% 45%; }
+.speaker:nth-child(4n+3) { --shape: 62% 38% 46% 54% / 40% 52% 48% 60%; }
+.speaker:nth-child(4n+4) { --shape: 50% 50% 38% 62% / 58% 44% 56% 42%; }
+.speaker:nth-child(20n+2),
+.speaker:nth-child(20n+3),
+.speaker:nth-child(20n+6),
+.speaker:nth-child(20n+9),
+.speaker:nth-child(20n+10),
+.speaker:nth-child(20n+12),
+.speaker:nth-child(20n+13),
+.speaker:nth-child(20n+16),
+.speaker:nth-child(20n+19),
+.speaker:nth-child(20n+20) { --back: var(--green); }
+.speaker-pic { position: relative; aspect-ratio: 1 / 1; margin: 0 12px 12px 0; }
+.speaker-pic::before { content: ""; position: absolute; inset: 0; transform: translate(12px, 12px); background: var(--back); border-radius: var(--shape); }
+.speaker-pic img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; border-radius: var(--shape); background: var(--purple-card); }
+/* Names follow the card's width (cqi), so even the longest word, "Vandendriessche", fits on one line.
+   Older browsers that don't know cqi use the size on the line before. */
+.speaker-name { margin-top: 18px; font-size: clamp(1rem, 1.6vw, 1.375rem); font-size: clamp(.8125rem, 8.8cqi, 1.375rem); font-weight: 900; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: break-word; }
+.speaker-tag { margin-top: 6px; color: var(--lilac); font-size: clamp(.875rem, 1.2vw, 1rem); line-height: 1.4; }
+.speakers-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; margin-top: clamp(32px, 4vw, 56px); }
+.speakers-intro { flex: 1 1 420px; max-width: 880px; font-size: clamp(1.0625rem, 1.6vw, 1.375rem); line-height: 1.5; }
+.speakers-more svg { transition: transform .2s ease; }
+.speakers-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .speakers-more svg { transition: none; } }
+/* With JavaScript (.js on <html>), only the first two rows show until "Show all speakers" is pressed
+   and site.js adds .is-open: 10 speakers at 5 across, 8 at 4 across (up to 1100px wide), and 6 at 3 or 2
+   across (up to 720px). The photos wait until site.js has shuffled the cards (.is-ready), so browsers
+   only fetch the photos that show. Without JavaScript every speaker shows. */
+.js .speaker-grid:not(.is-ready) img { display: none; }
+.js .speaker-grid:not(.is-open) > li:nth-child(n+11) { display: none; }
+@media (max-width: 1100px) {
+  .speaker-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .js .speaker-grid:not(.is-open) > li:nth-child(n+9) { display: none; }
+}
+@media (max-width: 720px) {
+  .speaker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .js .speaker-grid:not(.is-open) > li:nth-child(n+7) { display: none; }
+}
+@media (max-width: 520px) {
+  .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1024px) {
   .org-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -402,6 +450,11 @@ a:not([class]):focus-visible { border-radius: 6px; }
 @media (min-width: 761px) and (orientation: portrait) {
   .hero-logo img { width: min(520px, 34vh); }
 }
+/* Small tablets in portrait (like the iPad mini, 768px wide): a little less space between the menu links,
+   so the menu fits on the same line as the logo. */
+@media (min-width: 761px) and (max-width: 800px) {
+  .nav { column-gap: 22px; }
+}
 /* Very narrow phones (320px wide, like the first iPhone SE): a tighter menu so it stays on one line,
    and slightly smaller intro text. */
 @media (max-width: 340px) {
@@ -412,4 +465,5 @@ a:not([class]):focus-visible { border-radius: 6px; }
 /* ...and if the screen is short as well (320 by 568), a smaller logo. */
 @media (max-width: 340px) and (max-height: 600px) {
   .hero-logo img { width: min(100%, 20vh); }
+  .nav { column-gap: 6px; font-size: .75rem; }
 }

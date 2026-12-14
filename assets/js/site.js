@@ -34,3 +34,35 @@
     try { localStorage.setItem(key, paused ? "1" : "0"); } catch (e) {}
   });
 })();
+
+/* Speakers: a new random order on every visit, then only the first two rows until
+   "Show all speakers" is pressed. How many cards fit in two rows is set in main.css. */
+(function () {
+  "use strict";
+  var list = document.getElementById("speaker-list");
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.children);
+  for (var i = items.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var swap = items[i]; items[i] = items[j]; items[j] = swap;
+  }
+  items.forEach(function (li) { list.appendChild(li); });
+  list.classList.add("is-ready");
+
+  // Without the .js class (very old browsers) every speaker stays on show, so the button isn't needed.
+  var button = document.querySelector(".speakers-more");
+  if (!button || !document.documentElement.classList.contains("js")) return;
+  var label = button.querySelector("span");
+  function show(open) {
+    list.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+    label.textContent = open ? button.getAttribute("data-less") : button.getAttribute("data-more");
+  }
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    var open = button.getAttribute("aria-expanded") !== "true";
+    show(open);
+    // Closing the long list can leave the button far above the window, so bring it back to the middle of it.
+    if (!open) button.scrollIntoView({ block: "center" });
+  });
+})();

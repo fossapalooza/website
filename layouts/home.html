@@ -1,7 +1,6 @@
 {{- $s := site.Data.site -}}
 {{- $e := $s.event -}}
 {{- $ticketsHref := "#tickets" -}}{{- with $s.tickets.url -}}{{- $ticketsHref = . -}}{{- end -}}
-{{- $cfpHref := "#cfp" -}}{{- with $s.cfp.url -}}{{- $cfpHref = . -}}{{- end -}}
 {{- $email := $s.contact.email -}}
 {{- $hasEmail := strings.Contains $email "@" -}}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
@@ -54,7 +53,7 @@
       <p>{{ $e.intro }}</p>
       <p class="strong">{{ $e.question }}</p>
       <p class="hero-actions">
-        <a class="btn btn-green mono" href="#cfp">Submit a talk <svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+        <a class="btn btn-green mono" href="{{ $ticketsHref }}">Register now <svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
       </p>
     </div>
   </div>
@@ -147,38 +146,7 @@
     </div>
   </section>
 
-  <section class="wrap section" id="program" aria-labelledby="program-h">
-    <h2 id="program-h">Program</h2>
-    {{- with $s.cfp }}{{ if .show }}
-    <div class="program-grid">
-      <div class="card cfp" id="cfp">
-        <p class="mono label">Call for papers</p>
-        <h3 class="cfp-h">{{ range $i, $line := .heading }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</h3>
-        <p class="cfp-text">{{ .text }}</p>
-        <dl class="cfp-facts">
-          {{- range .facts }}
-          <div><dt class="mono">{{ .label }}</dt><dd>{{ .value }}</dd></div>
-          {{- end }}
-        </dl>
-        <a class="btn btn-green mono" href="{{ $cfpHref }}">Submit on Pretalx <svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
-      </div>
-      {{- with $s.topics.items }}
-      <div class="card topics-card">
-        <p class="mono label">{{ $s.cfp.topics_label }}</p>
-        <h3 class="topics-card-h">{{ $s.cfp.topics_heading }}</h3>
-        <ul class="topics-list">
-          {{- range . }}
-          <li><svg class="topics-star" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg><span>{{ . }}</span></li>
-          {{- end }}
-        </ul>
-        {{- with $s.cfp.topics_note }}
-        <p class="topics-note">{{ . }}</p>
-        {{- end }}
-      </div>
-      {{- end }}
-    </div>
-    {{- end }}{{ end }}
-  </section>
+   {{- partial "speakers.html" . }}
 
   <section class="wrap section" id="sponsors" aria-labelledby="sponsors-h">
     <h2 id="sponsors-h">Sponsors</h2>

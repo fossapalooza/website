@@ -1,0 +1,31 @@
+{{- /* Speakers: blob portraits, from data/speakers.yaml. The heading, intro and button text are in
+       data/site.yaml under "speakers". Speakers without a photo are left out.
+       site.js shuffles the order on every visit and shows only the first two rows until
+       "Show all speakers" is pressed (styles in main.css under "Speakers").
+       Without JavaScript every speaker shows and the button stays hidden. */}}
+{{- $t := site.Data.site.speakers }}
+{{- $list := slice }}
+{{- range site.Data.speakers.speakers }}{{ if .photo }}{{ $list = $list | append . }}{{ end }}{{ end }}
+{{- if and $t $list }}
+<section class="wrap section" id="speakers" aria-labelledby="speakers-h">
+  <h2 id="speakers-h">{{ $t.heading | default "Speakers" }}</h2>
+  <ul class="speaker-grid" id="speaker-list">
+    {{- range $list }}
+    <li class="speaker">
+      {{- /* alt is empty because the speaker's name follows right below the photo. */}}
+      <div class="speaker-pic"><img src="{{ .photo | relURL }}" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
+      <h3 class="speaker-name">{{ .name }}</h3>
+      {{- with .tagline }}
+      <p class="speaker-tag">{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  <div class="speakers-foot">
+    {{- with $t.intro }}
+    <p class="speakers-intro">{{ . }}</p>
+    {{- end }}
+    <button class="btn btn-green mono speakers-more" type="button" aria-controls="speaker-list" aria-expanded="false" data-more="{{ $t.show_all }}" data-less="{{ $t.show_fewer }}" hidden><span>{{ $t.show_all }}</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="M1 3l5 6 5-6z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+{{- end }}
