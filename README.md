@@ -8,12 +8,11 @@ Every push to `main` builds the site on GitHub and copies it to DreamHost.
 
 | Path | What it is |
 |---|---|
-| `data/site.yaml` | **All the text on the page**: dates, venue, ticket prices, CFP details, links. Edit this file. |
+| `data/site.yaml` | **All the text on the page**: dates, venue, ticket prices, CFP details, speaker info, links. Edit this file. |
 | `layouts/home.html` | The page template |
 | `assets/css/main.css` | The styles |
 | `static/fonts/` | Archivo and JetBrains Mono, both open source under the SIL Open Font License 1.1 (licences included). They're self-hosted, so the page makes no requests to Google or any other third party. |
-| `static/images/` | Logos, favicon, and `og.png` (the image shown when the link is shared) |
-| `static/images/organizers/` | Put co-organizer logos here |
+| `static/images/` | Logos, favicon, and `og.png` (the image shown when the link is shared). Also co-organizer and partner logos and speaker images. |
 | `.github/workflows/deploy.yml` | Builds the site and copies it to DreamHost on every push to `main` |
 | `deploy.sh` | The same deploy, run from your own computer |
 
