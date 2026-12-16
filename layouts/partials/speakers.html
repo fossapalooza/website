@@ -5,13 +5,14 @@
        Without JavaScript every speaker shows and the button stays hidden. */}}
 {{- $t := site.Data.site.speakers }}
 {{- $list := slice }}
-{{- range site.Data.speakers.speakers }}{{ if .photo }}{{ $list = $list | append . }}{{ end }}{{ end }}
+{{- range site.Data.speakers.speakers }}{{ if and .photo .featured }}{{ $list = $list | append . }}{{ end }}{{ end }}
+{{- range site.Data.speakers.speakers }}{{ if and .photo (not .featured) }}{{ $list = $list | append . }}{{ end }}{{ end }}
 {{- if and $t $list }}
 <section class="wrap section" id="speakers" aria-labelledby="speakers-h">
   <h2 id="speakers-h">{{ $t.heading | default "Speakers" }}</h2>
   <ul class="speaker-grid" id="speaker-list">
     {{- range $list }}
-    <li class="speaker">
+    <li class="speaker"{{ if .featured }} data-featured{{ end }}>
       {{- /* alt is empty because the speaker's name follows right below the photo. */}}
       <div class="speaker-pic"><img src="{{ .photo | relURL }}" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
       <h3 class="speaker-name">{{ .name }}</h3>
