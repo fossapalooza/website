@@ -3,6 +3,14 @@
 # A speaker whose photo is "" is left off the page until a photo is added.
 # The page shows them in a new random order on every visit, so the order here doesn't matter.
 speakers:
+  - name: "Daniel Stenberg"
+    tagline: "Creator of cURL"
+    photo: "images/speakers/daniel-stenberg.webp"
+    featured: true
+  - name: "Greg Kroah-Hartman"
+    tagline: "Linux kernel developer"
+    photo: "images/speakers/greg-kroah-hartman.webp"
+    featured: true
   - name: "Adam Herzog"
     tagline: "Community at AboutCode"
     photo: "images/speakers/adam-herzog.webp"
