@@ -41,12 +41,28 @@
   "use strict";
   var list = document.getElementById("speaker-list");
   if (!list) return;
-  var items = Array.prototype.slice.call(list.children);
-  for (var i = items.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var swap = items[i]; items[i] = items[j]; items[j] = swap;
+  // Featured speakers (featured: true in data/speakers.yaml) land in the first 6 cards,
+  // the fewest that show on any screen before "Show all speakers" is pressed.
+  var ALWAYS_SHOWN = 6;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var swap = a[i]; a[i] = a[j]; a[j] = swap;
+    }
+    return a;
   }
-  items.forEach(function (li) { list.appendChild(li); });
+  var items = Array.prototype.slice.call(list.children);
+  var featured = shuffle(items.filter(function (li) { return li.hasAttribute("data-featured"); }));
+  var others = shuffle(items.filter(function (li) { return !li.hasAttribute("data-featured"); }));
+  // Pick a random slot among the first six for each featured speaker, then fill the rest with the others.
+  var first = [];
+  for (var k = 0; k < Math.min(ALWAYS_SHOWN, items.length); k++) first.push(k);
+  var slots = {};
+  shuffle(first).slice(0, featured.length).forEach(function (n) { slots[n] = true; });
+  for (var p = 0; p < items.length; p++) {
+    var next = (slots[p] && featured.length) || !others.length ? featured.shift() : others.shift();
+    list.appendChild(next);
+  }
   list.classList.add("is-ready");
 
   // Without the .js class (very old browsers) every speaker stays on show, so the button isn't needed.
